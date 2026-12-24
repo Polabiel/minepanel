@@ -163,7 +163,7 @@ export function ModsBrowserDialog({
         }
       }
     },
-    [open, minecraftVersion, provider, query, searchLoader, sort, category, isDatapack, pageSize, t],
+    [open, minecraftVersion, provider, query, searchLoader, sort, category, isDatapack, projectType, pageSize, t],
   );
 
   useEffect(() => {

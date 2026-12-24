@@ -358,6 +358,11 @@ export class JavaServerStrategy implements IServerStrategy {
     if (config.spigetResources) env['SPIGET_RESOURCES'] = config.spigetResources;
     if (config.skipDownloadDefaults) env['SKIP_DOWNLOAD_DEFAULTS'] = 'true';
 
+    // Process Modrinth plugins and convert to MODRINTH_PROJECTS
+    if (config.modrinthPlugins) {
+      env['MODRINTH_PROJECTS'] = config.modrinthPlugins;
+    }
+
     const specificConfigs: Record<string, () => void> = {
       PAPER: () => {
         if (config.paperBuild) env['PAPER_BUILD'] = config.paperBuild;
