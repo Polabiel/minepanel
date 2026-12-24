@@ -122,7 +122,7 @@ export function ModsBrowserDialog({
           loader: searchLoader,
           sort,
           category: category === ALL_CATEGORIES ? undefined : category,
-          projectType: isDatapack ? 'datapack' : undefined,
+          projectType: isDatapack ? 'datapack' : (projectType === 'plugin' ? 'plugin' : undefined),
           pageSize,
           index: nextPageIndex * pageSize,
           limit: pageSize,

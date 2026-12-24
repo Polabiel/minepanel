@@ -10,7 +10,7 @@ import { useLanguage } from "@/lib/hooks/useLanguage";
 import Image from "next/image";
 import { ModsBrowserDialog } from "@/components/molecules/mods/ModsBrowserDialog";
 import { ModsListEditor } from "@/components/molecules/mods/ModsListEditor";
-import { ModProjectType, ModSearchItem, fetchLatestModVersions, getModrinthVersionDownloadUrl } from "@/services/mods/mods-browser.service";
+import { ModProjectType, ModSearchItem, fetchLatestModVersions } from "@/services/mods/mods-browser.service";
 import { findModEntryIndex, parseModEntries, serializeModEntries } from "@/lib/utils/mod-entries";
 import { mcToast } from "@/lib/utils/minecraft-toast";
 
@@ -59,18 +59,19 @@ export const PluginsTab: FC<PluginsTabProps> = ({ config, updateConfig, onOpenFi
           return;
         }
 
-        const downloadUrl = await getModrinthVersionDownloadUrl(latestVersions[0].version.versionId);
+        const versionId = latestVersions[0].version.versionId;
+        const pluginEntry = `${mod.slug}:${versionId}`;
 
         updateConfig(
           "modrinthPlugins",
           serializeModEntries([
             ...currentPluginEntries(),
-            { raw: downloadUrl, ref: downloadUrl, version: undefined, separator: ":" as const, optional: false, opaque: true },
+            { raw: pluginEntry, ref: mod.slug, version: versionId, separator: ":" as const, optional: false, opaque: false },
           ]),
         );
         mcToast.success(`${t("addMod")}: ${mod.slug}`);
       } catch (error) {
-        console.error("Error resolving plugin download URL:", error);
+        console.error("Error resolving plugin version:", error);
         mcToast.error(t("errorSearchingMods"));
       } finally {
         setIsResolvingPlugin(false);

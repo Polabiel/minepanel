@@ -120,7 +120,7 @@ export class ModrinthService {
     offset?: number;
     minecraftVersion: string;
     loader?: ModLoaderName;
-    projectType?: 'mod' | 'datapack';
+    projectType?: 'mod' | 'datapack' | 'plugin';
     sort?: ModSortField;
     category?: string;
   }): Promise<NormalizedModSearchResponse> {
@@ -186,7 +186,7 @@ export class ModrinthService {
     }
   }
 
-  async getModCategories(projectType: 'mod' | 'datapack' = 'mod'): Promise<ModCategory[]> {
+  async getModCategories(projectType: 'mod' | 'datapack' | 'plugin' = 'mod'): Promise<ModCategory[]> {
     const cached = this.modCategories.get(projectType);
     if (cached && cached.expiresAt > Date.now()) return cached.data;
 
