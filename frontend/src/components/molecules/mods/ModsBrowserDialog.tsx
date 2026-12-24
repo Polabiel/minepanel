@@ -33,6 +33,7 @@ interface ModsBrowserDialogProps {
   provider: ModProvider;
   minecraftVersion: string;
   loader?: ModLoader;
+  projectType?: ModProjectType;
   isAdded: (mod: ModSearchItem) => boolean;
   onToggle: (
     mod: ModSearchItem,
@@ -70,13 +71,14 @@ export function ModsBrowserDialog({
   provider,
   minecraftVersion,
   loader,
+  projectType: initialProjectType,
   isAdded,
   onToggle,
 }: Readonly<ModsBrowserDialogProps>) {
   const { t } = useLanguage();
   const [query, setQuery] = useState('');
   const [insertAs, setInsertAs] = useState<'slug' | 'id'>('slug');
-  const [projectType, setProjectType] = useState<ModProjectType>('mod');
+  const [projectType, setProjectType] = useState<ModProjectType>(initialProjectType ?? 'mod');
   const [sort, setSort] = useState<ModSortField>('relevance');
   const [category, setCategory] = useState<string>(ALL_CATEGORIES);
   const [categories, setCategories] = useState<ModCategory[]>([]);
@@ -264,7 +266,7 @@ export function ModsBrowserDialog({
               />
             </div>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {supportsDatapacks && (
+              {supportsDatapacks && !initialProjectType && (
                 <Select
                   value={projectType}
                   onValueChange={(value: ModProjectType) => setProjectType(value)}

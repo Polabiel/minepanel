@@ -4,7 +4,8 @@ export type ModProvider = "curseforge" | "modrinth";
 export type ModLoader = "forge" | "neoforge" | "fabric" | "quilt";
 // itzg installs Modrinth datapacks through the "datapack:" prefix, which maps to
 // the datapack loader on Modrinth's side.
-export type ModProjectType = "mod" | "datapack";
+// Plugins are for Paper-family servers (Paper, Spigot, Bukkit, etc.)
+export type ModProjectType = "mod" | "datapack" | "plugin";
 export type ModVersionLoader = ModLoader | "datapack";
 export type ModSortField = "relevance" | "downloads" | "updated";
 
@@ -178,6 +179,11 @@ export const fetchModCategories = async (
     params: provider === "modrinth" ? { projectType } : undefined,
   });
   return response.data.data;
+};
+
+export const getModrinthVersionDownloadUrl = async (versionId: string): Promise<string> => {
+  const response = await api.get<{ url: string }>(`/modrinth/versions/${encodeURIComponent(versionId)}/download-url`);
+  return response.data.url;
 };
 
 // Modrinth returns a version's changelog inline with the version, so only CurseForge

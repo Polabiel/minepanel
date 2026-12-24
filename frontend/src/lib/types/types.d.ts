@@ -190,6 +190,7 @@ export interface ServerConfig {
 
   // Modrinth specific
   modrinthProjects?: string;
+  modrinthPlugins?: string;
   modrinthDownloadDependencies?: 'none' | 'required' | 'optional';
   modrinthDefaultVersionType?: 'release' | 'beta' | 'alpha';
   modrinthLoader?: string;

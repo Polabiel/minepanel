@@ -532,6 +532,10 @@ export class ServerConfigDto {
   @IsOptional()
   modrinthProjects?: string;
 
+  @IsString()
+  @IsOptional()
+  modrinthPlugins?: string;
+
   @IsEnum(['none', 'required', 'optional'])
   @IsOptional()
   modrinthDownloadDependencies?: 'none' | 'required' | 'optional';
