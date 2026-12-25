@@ -11,6 +11,7 @@ import { ModCategoriesQueryDto } from './dto/mod-categories.query.dto';
 export class ModrinthController {
   constructor(private readonly modrinthService: ModrinthService) {}
 
+  @Public()
   @Get('mods/search')
   async searchMods(@Query() query: SearchModrinthModsQueryDto) {
     return this.modrinthService.searchMods({
@@ -31,12 +32,14 @@ export class ModrinthController {
     return { data: await this.modrinthService.getModCategories(query.projectType ?? 'mod') };
   }
 
+  @Public()
   @Get('projects/resolve')
   async resolveProjects(@Query('refs') refs?: string) {
     const parsed = (refs ?? '').split(',');
     return { data: await this.modrinthService.resolveProjects(parsed) };
   }
 
+  @Public()
   @Get('projects/latest')
   async getLatestProjectVersions(@Query() query: ProjectVersionsQueryDto, @Query('refs') refs?: string) {
     return {
@@ -47,11 +50,13 @@ export class ModrinthController {
     };
   }
 
+  @Public()
   @Get('versions/resolve')
   async resolveVersions(@Query('ids') ids?: string) {
     return { data: await this.modrinthService.resolveVersions((ids ?? '').split(',')) };
   }
 
+  @Public()
   @Get('projects/:ref/versions')
   async getProjectVersions(@Param('ref') ref: string, @Query() query: ProjectVersionsQueryDto) {
     return {
