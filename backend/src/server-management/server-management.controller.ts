@@ -763,7 +763,7 @@ export class ServerManagementController {
   }
 
   @Put(':id')
-  async updateServer(@Request() req, @Param('id') id: string, @Body() config: UpdateServerConfigDto) {
+  async updateServer(@Request() req, @Param('id') id: string, @Body(new ValidationPipe({ whitelist: true, forbidNonWhitelisted: false, transformOptions: { enableImplicitConversion: true } })) config: UpdateServerConfigDto) {
     const currentUser = await this.requireServerAccess(req, id);
     const currentConfig = await this.dockerComposeService.getServerConfig(id);
     if (!currentConfig) {
