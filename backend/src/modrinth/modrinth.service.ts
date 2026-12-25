@@ -127,10 +127,23 @@ export class ModrinthService {
     const limit = Math.min(Math.max(query.limit ?? 20, 1), 50);
     const offset = Math.max(query.offset ?? 0, 0);
 
+    // Sanitize and validate inputs: lowercase enum values to prevent case-based injection
+    const validProjectTypes = ['mod', 'datapack', 'plugin'];
+    const projectType = (query.projectType ?? 'mod').toLowerCase();
+    if (!validProjectTypes.includes(projectType)) {
+      throw new Error(`Invalid projectType: ${projectType}`);
+    }
+
+    const validLoaders = ['forge', 'neoforge', 'fabric', 'quilt', 'paper', 'spigot', 'bukkit', 'pufferfish', 'purpur', 'leaf', 'folia'];
+    const loader = query.loader?.toLowerCase();
+    if (loader && !validLoaders.includes(loader)) {
+      throw new Error(`Invalid loader: ${loader}`);
+    }
+
     const versionFilter = this.resolveVersionFilter(query.minecraftVersion);
     // Modrinth reports datapacks as project_type "mod" in the project payload,
     // but the search facet still separates them.
-    const facets: string[][] = [[`project_type:${query.projectType ?? 'mod'}`]];
+    const facets: string[][] = [[`project_type:${projectType}`]];
 
     if (versionFilter) {
       facets.push([`versions:${versionFilter}`]);
@@ -139,7 +152,7 @@ export class ModrinthService {
     // A datapack version carries the "datapack" loader, so filtering by the
     // server loader on top of it drops projects that do ship a datapack.
     // Plugins default to 'paper' loader if none specified.
-    const loaderFilter = query.projectType === 'datapack' ? undefined : (query.projectType === 'plugin' ? (query.loader || 'paper') : query.loader);
+    const loaderFilter = projectType === 'datapack' ? undefined : (projectType === 'plugin' ? (loader || 'paper') : loader);
 
     if (loaderFilter) {
       facets.push([`categories:${loaderFilter}`]);
@@ -372,7 +385,7 @@ export class ModrinthService {
   private isCompatibleResult(
     mod: NormalizedModSearchResult,
     minecraftVersion?: string,
-    loader?: ModLoaderName,
+    loader?: string,
   ): boolean {
     if (minecraftVersion) {
       const hasVersion = mod.supportedVersions.some((version) => version === minecraftVersion);
