@@ -7,8 +7,7 @@ services:
     # Optional features (SMTP password recovery, OIDC/SSO, ...) are read from .env.
     # See .env.example and doc/sso.md for the full list.
     env_file:
-      - path: .env
-        required: false
+        .env
     environment:
       # Backend Configuration
       - FRONTEND_URL=${FRONTEND_URL:-http://localhost:3000}

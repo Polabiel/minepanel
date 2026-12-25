@@ -7,21 +7,19 @@ services:
       - '${BACKEND_PORT:-8091}:8091'
     # Optional features (SMTP password recovery, OIDC/SSO, ...) are read from .env.
     # See .env.example and doc/sso.md for the full list.
-    env_file:
-      - path: .env
-        required: false
+    env_file: .env
     environment:
       - FRONTEND_URL=${FRONTEND_URL:-http://localhost:3000}
       - JWT_SECRET=${JWT_SECRET}
       - JWT_EXPIRES_IN=${JWT_EXPIRES_IN:-}
       - ALLOW_INSECURE_AUTH_COOKIES=${ALLOW_INSECURE_AUTH_COOKIES:-false}
-      - BASE_DIR=${BASE_DIR:-$PWD}
+      - BASE_DIR=${BASE_DIR:-/home/polabiel/Trabalho/minepanel}
       - COMPOSE_PROJECT=${COMPOSE_PROJECT:-}
       - BASE_PATH=${BASE_PATH:-}
     volumes:
-      - ${BASE_DIR:-$PWD}/servers:/app/servers
+      - /home/polabiel/Trabalho/minepanel/servers:/app/servers
       - /var/run/docker.sock:/var/run/docker.sock
-      - ${BASE_DIR:-$PWD}/data:/app/data
+      - /home/polabiel/Trabalho/minepanel/data:/app/data
     networks:
       - minepanel-network
     restart: unless-stopped
