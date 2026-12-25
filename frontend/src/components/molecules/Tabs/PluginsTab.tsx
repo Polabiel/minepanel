@@ -52,6 +52,7 @@ export const PluginsTab: FC<PluginsTabProps> = ({ config, updateConfig, onOpenFi
       try {
         const latestVersions = await fetchLatestModVersions("modrinth", [mod.slug], {
           minecraftVersion: config.minecraftVersion,
+          loader: 'paper',
         });
 
         if (!latestVersions[0]?.version) {

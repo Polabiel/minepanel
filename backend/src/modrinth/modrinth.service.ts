@@ -85,14 +85,14 @@ export interface NormalizedModVersion {
   changelog?: string;
 }
 
-type ModLoaderName = 'forge' | 'neoforge' | 'fabric' | 'quilt' | 'datapack';
+type ModLoaderName = 'forge' | 'neoforge' | 'fabric' | 'quilt' | 'datapack' | 'paper' | 'spigot' | 'bukkit' | 'pufferfish' | 'purpur' | 'leaf' | 'folia';
 type ModSortField = 'relevance' | 'downloads' | 'updated';
 
 @Injectable()
 export class ModrinthService {
   private readonly apiClient: AxiosInstance;
   private readonly MODRINTH_API_BASE = 'https://api.modrinth.com/v2';
-  private readonly KNOWN_LOADERS = ['forge', 'neoforge', 'fabric', 'quilt', 'datapack'];
+  private readonly KNOWN_LOADERS = ['forge', 'neoforge', 'fabric', 'quilt', 'datapack', 'paper', 'spigot', 'bukkit', 'pufferfish', 'purpur', 'leaf', 'folia'];
   private readonly MAX_RESOLVE_REFS = 50;
   private readonly CATEGORIES_TTL_MS = 24 * 60 * 60 * 1000;
 
@@ -138,7 +138,8 @@ export class ModrinthService {
 
     // A datapack version carries the "datapack" loader, so filtering by the
     // server loader on top of it drops projects that do ship a datapack.
-    const loaderFilter = query.projectType === 'datapack' ? undefined : query.loader;
+    // Plugins default to 'paper' loader if none specified.
+    const loaderFilter = query.projectType === 'datapack' ? undefined : (query.projectType === 'plugin' ? (query.loader || 'paper') : query.loader);
 
     if (loaderFilter) {
       facets.push([`categories:${loaderFilter}`]);

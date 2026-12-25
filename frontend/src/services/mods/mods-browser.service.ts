@@ -6,7 +6,7 @@ export type ModLoader = "forge" | "neoforge" | "fabric" | "quilt";
 // the datapack loader on Modrinth's side.
 // Plugins are for Paper-family servers (Paper, Spigot, Bukkit, etc.)
 export type ModProjectType = "mod" | "datapack" | "plugin";
-export type ModVersionLoader = ModLoader | "datapack";
+export type ModVersionLoader = ModLoader | "datapack" | "paper" | "spigot" | "bukkit" | "pufferfish" | "purpur" | "leaf" | "folia";
 export type ModSortField = "relevance" | "downloads" | "updated";
 
 export interface ModCategory {
