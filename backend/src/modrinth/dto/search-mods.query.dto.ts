@@ -24,8 +24,8 @@ export class SearchModrinthModsQueryDto {
   minecraftVersion: string;
 
   @IsOptional()
-  @IsEnum(['forge', 'neoforge', 'fabric', 'quilt'])
-  loader?: 'forge' | 'neoforge' | 'fabric' | 'quilt';
+  @IsEnum(['forge', 'neoforge', 'fabric', 'quilt', 'paper', 'spigot', 'bukkit', 'pufferfish', 'purpur', 'leaf', 'folia'])
+  loader?: 'forge' | 'neoforge' | 'fabric' | 'quilt' | 'paper' | 'spigot' | 'bukkit' | 'pufferfish' | 'purpur' | 'leaf' | 'folia';
 
   @IsOptional()
   @IsEnum(['mod', 'datapack', 'plugin'])
