@@ -1,5 +1,6 @@
 import { Controller, Get, Param, Query, UseGuards, ValidationPipe } from '@nestjs/common';
 import { JwtAuthGuard } from '../auth/guards/auth.guard';
+import { Public } from '../auth/decorators/public.decorator';
 import { ModrinthService } from './modrinth.service';
 import { SearchModrinthModsQueryDto } from './dto/search-mods.query.dto';
 import { ProjectVersionsQueryDto } from './dto/project-versions.query.dto';
@@ -24,6 +25,7 @@ export class ModrinthController {
     });
   }
 
+  @Public()
   @Get('mods/categories')
   async getModCategories(@Query(new ValidationPipe()) query: ModCategoriesQueryDto) {
     return { data: await this.modrinthService.getModCategories(query.projectType ?? 'mod') };
