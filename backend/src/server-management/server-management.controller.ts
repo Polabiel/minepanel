@@ -571,7 +571,7 @@ export class ServerManagementController {
   }
 
   @Post()
-  async createServer(@Request() req, @Body(new ValidationPipe()) data: UpdateServerConfigDto) {
+  async createServer(@Request() req, @Body() data: UpdateServerConfigDto) {
     try {
       const currentUser = await this.getCurrentUser(req);
       this.accessControlService.assertCreateServers(currentUser);
@@ -763,7 +763,7 @@ export class ServerManagementController {
   }
 
   @Put(':id')
-  async updateServer(@Request() req, @Param('id') id: string, @Body(new ValidationPipe()) config: UpdateServerConfigDto) {
+  async updateServer(@Request() req, @Param('id') id: string, @Body() config: UpdateServerConfigDto) {
     const currentUser = await this.requireServerAccess(req, id);
     const currentConfig = await this.dockerComposeService.getServerConfig(id);
     if (!currentConfig) {
