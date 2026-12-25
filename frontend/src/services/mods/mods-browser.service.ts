@@ -1,7 +1,7 @@
 import api from "../axios.service";
 
 export type ModProvider = "curseforge" | "modrinth";
-export type ModLoader = "forge" | "neoforge" | "fabric" | "quilt";
+export type ModLoader = "forge" | "neoforge" | "fabric" | "quilt" | "paper";
 // itzg installs Modrinth datapacks through the "datapack:" prefix, which maps to
 // the datapack loader on Modrinth's side.
 // Plugins are for Paper-family servers (Paper, Spigot, Bukkit, etc.)

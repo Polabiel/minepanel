@@ -442,6 +442,7 @@ export const PluginsTab: FC<PluginsTabProps> = ({ config, updateConfig, onOpenFi
       onClose={() => setShowPluginsBrowser(false)}
       provider="modrinth"
       minecraftVersion={config.minecraftVersion}
+      loader="paper"
       projectType="plugin"
       isAdded={isPluginAlreadyAdded}
       onToggle={togglePluginFromBrowser}
