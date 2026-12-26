@@ -2465,7 +2465,6 @@ export const en = {
   easterAllFound: "You found them all. Happy Easter!",
   partyTheme: "Party theme",
   partyCake: "Birthday cake",
-  partyMinecraft: "Happy birthday, Minecraft! {years} years of blocks.",
   partyLogo: "Minepanel",
   partyYears: "{years} years",
   partyMinepanel: "Minepanel turns {years}. Thanks for building with us!",
