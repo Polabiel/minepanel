@@ -2435,12 +2435,6 @@ export const en = {
   logTraceShow: "Show more lines",
   logTraceHide: "Hide lines",
 
-  halloweenTheme: "Halloween theme",
-  halloweenPumpkin: "Jack o'lantern",
-  halloweenBlackout: "Lights out. Move the lantern to look around. Esc turns the lights back on.",
-  halloweenFound: "Found {n} of {total}",
-  halloweenAllFound: "You found them all. Happy Halloween!",
-  halloweenLightsOn: "Lights on",
   newYearFireworks: "Fireworks over the panel. Click to launch one more. Esc ends the show.",
   newYearGreeting: "Happy New Year {year}!",
   newYearEnd: "End the show",
