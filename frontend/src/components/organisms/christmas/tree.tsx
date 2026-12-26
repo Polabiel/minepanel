@@ -39,7 +39,7 @@ export function Tree({ collapsed }: { readonly collapsed: boolean }) {
     <button
       type="button"
       onClick={poke}
-      aria-label={t('christmasTree')}
+      aria-label="Christmas tree"
       className={cn('xm-tree', poked && 'is-poked', lit >= BAUBLES && 'is-full')}
       style={{ width: collapsed ? 40 : 76, ...Object.fromEntries(Array.from({ length: lit }, (_, i) => [`--o${i}`, 1])) }}
     >
