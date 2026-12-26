@@ -79,7 +79,7 @@ export function Blackout({ onDone }: { readonly onDone: () => void }) {
   const { spider, eyes, rake } = spots;
 
   return (
-    <div ref={root} className="hw-blackout" role="dialog" aria-modal="true" aria-label={t('halloweenBlackout')}>
+    <div ref={root} className="hw-blackout" role="dialog" aria-modal="true" aria-label="Halloween blackout">
       <div
         className={cn('hw-creature', seen('spider') && 'is-found')}
         style={{ left: spider.x, top: 0, translate: seen('spider') ? `0 -${spider.y + 60}px` : undefined }}
@@ -117,11 +117,11 @@ export function Blackout({ onDone }: { readonly onDone: () => void }) {
 
       <div className="hw-blackout__hud font-minecraft">
         <p className="text-sm">
-          {found.length === ALL.length ? t('halloweenAllFound') : t('halloweenBlackout')}
+          {found.length === ALL.length ? 'All creatures found!' : 'Halloween blackout'}
         </p>
-        <p className="mp-tag text-xs">{t('halloweenFound').replace('{n}', String(found.length)).replace('{total}', String(ALL.length))}</p>
+        <p className="mp-tag text-xs">{`Found: ${found.length}/${ALL.length}`}</p>
         <button ref={button} type="button" onClick={onDone} className="mc-btn px-3 py-1.5 text-xs">
-          {t('halloweenLightsOn')}
+          Lights on
         </button>
       </div>
     </div>
