@@ -102,7 +102,7 @@ export const TabSearch: FC<TabSearchProps> = ({ items, onSelect, collapsed = fal
         <Search className="h-4 w-4 shrink-0" />
         {!collapsed && (
           <>
-            <span className="flex-1 truncate text-left text-sm text-gray-500">{t("tabSearchPlaceholder")}</span>
+            <span className="flex-1 truncate text-left text-sm text-gray-500">Search tabs...</span>
             <kbd className="mc-chip inline-flex items-center bg-[var(--mc-stone-deep)] px-1.5 py-0.5 text-[10px] font-mono text-gray-400">{shortcutLabel}</kbd>
           </>
         )}
@@ -121,13 +121,13 @@ export const TabSearch: FC<TabSearchProps> = ({ items, onSelect, collapsed = fal
                 setActiveIndex(0);
               }}
               onKeyDown={handleKeyDown}
-              placeholder={t("tabSearchPlaceholder")}
+              placeholder="Search tabs..."
               className="w-full bg-transparent py-3 text-sm text-gray-100 placeholder:text-gray-500 focus:outline-none"
             />
           </div>
 
           <div className="max-h-72 overflow-y-auto p-2">
-            {filtered.length === 0 && <p className="py-6 text-center text-sm text-gray-500">{t("tabSearchEmpty")}</p>}
+            {filtered.length === 0 && <p className="py-6 text-center text-sm text-gray-500">No results found</p>}
             {filtered.map((item, index) => {
               const Icon = item.icon;
               return (
