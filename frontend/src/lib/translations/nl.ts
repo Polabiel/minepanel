@@ -2500,7 +2500,6 @@ export const nl: Record<TranslationKey, string> = {
   easterAllFound: "Je hebt ze allemaal gevonden. Vrolijk Pasen!",
   partyTheme: "Feestthema",
   partyCake: "Verjaardagstaart",
-  partyMinecraft: "Gefeliciteerd, Minecraft! {years} jaar vol blokken.",
   partyLogo: "Minepanel",
   partyYears: "{years} jaar",
   partyMinepanel: "Minepanel wordt {years}. Bedankt dat je met ons bouwt!",
