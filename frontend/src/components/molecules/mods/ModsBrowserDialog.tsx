@@ -171,8 +171,10 @@ export function ModsBrowserDialog({
       setProjectType('mod');
       setSort('relevance');
       setCategory(ALL_CATEGORIES);
+    } else {
+      setProjectType(initialProjectType ?? 'mod');
     }
-  }, [open]);
+  }, [open, initialProjectType]);
 
   // Category taxonomies are per provider and per project type, so a stale
   // selection would silently return nothing.
