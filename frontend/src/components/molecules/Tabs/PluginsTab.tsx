@@ -47,21 +47,33 @@ export const PluginsTab: FC<PluginsTabProps> = ({ config, updateConfig, onOpenFi
     }
 
     // If version is selected, save as slug:versionId. Otherwise save just slug.
-    const pluginEntry = version ? `${mod.slug}:${version}` : mod.slug;
+    const ref = insertAs === 'id' ? mod.projectId : mod.slug;
+    const pluginEntry = version ? `${ref}:${version}` : ref;
 
     updateConfig(
       "modrinthProjects",
       serializeModEntries([
         ...currentPluginEntries(),
-        { raw: pluginEntry, ref: mod.slug, version: version || undefined, separator: ":" as const, optional: false, opaque: false },
+        { raw: pluginEntry, ref, version: version || undefined, separator: ":" as const, optional: false, opaque: false },
       ]),
     );
-    mcToast.success(`${t("addMod")}: ${mod.slug}`);
+    mcToast.success(`${t("addMod")}: ${ref}`);
 
     return "added";
   };
 
   const isPluginServer = config.serverType === "SPIGOT" || config.serverType === "PAPER" || config.serverType === "BUKKIT" || config.serverType === "PUFFERFISH" || config.serverType === "PURPUR" || config.serverType === "LEAF" || config.serverType === "FOLIA";
+
+  const loaderMap: Record<string, 'bukkit' | 'spigot' | 'folia' | 'paper'> = {
+    BUKKIT: 'bukkit',
+    SPIGOT: 'spigot',
+    FOLIA: 'folia',
+    PAPER: 'paper',
+    PUFFERFISH: 'paper',
+    PURPUR: 'paper',
+    LEAF: 'paper',
+  };
+  const resolvedPluginLoader = loaderMap[config.serverType] || 'paper';
 
   if (!isPluginServer) {
     return (
@@ -325,6 +337,7 @@ export const PluginsTab: FC<PluginsTabProps> = ({ config, updateConfig, onOpenFi
             browseUrl="https://modrinth.com/plugins"
             value={config.modrinthPlugins || ""}
             minecraftVersion={config.minecraftVersion}
+            loader={resolvedPluginLoader}
             onChange={(value) => updateConfig("modrinthPlugins", value)}
             onSearch={() => setShowPluginsBrowser(true)}
           />
@@ -421,7 +434,7 @@ export const PluginsTab: FC<PluginsTabProps> = ({ config, updateConfig, onOpenFi
       onClose={() => setShowPluginsBrowser(false)}
       provider="modrinth"
       minecraftVersion={config.minecraftVersion}
-      loader="paper"
+      loader={resolvedPluginLoader}
       projectType="plugin"
       isAdded={isPluginAlreadyAdded}
       onToggle={togglePluginFromBrowser}
