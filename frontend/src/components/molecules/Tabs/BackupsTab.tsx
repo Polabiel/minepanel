@@ -40,10 +40,10 @@ export const BackupsTab: FC<BackupsTabProps> = ({ config, updateConfig }) => {
       const result = await getBackupSnapshots(config.id);
       setSnapshots(result.snapshots || []);
       if (!result.success) {
-        setSnapshotsError(result.error || t('snapshotsUnavailable'));
+        setSnapshotsError(result.error || 'Snapshots are unavailable');
       }
     } catch {
-      setSnapshotsError(t('snapshotsUnavailable'));
+      setSnapshotsError('Snapshots are unavailable');
     } finally {
       setSnapshotsLoading(false);
       setSnapshotsLoaded(true);
