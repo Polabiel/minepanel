@@ -86,7 +86,7 @@ export function Pumpkin({ collapsed }: { readonly collapsed: boolean }) {
       ref={ref}
       type="button"
       onClick={poke}
-      aria-label={t('halloweenPumpkin')}
+      aria-label="Halloween pumpkin"
       className={cn('hw-pumpkin', poked && 'is-poked', angry && 'is-angry')}
       style={{ width: collapsed ? 40 : 76 }}
     >
