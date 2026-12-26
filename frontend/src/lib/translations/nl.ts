@@ -2470,12 +2470,6 @@ export const nl: Record<TranslationKey, string> = {
   logTraceShow: "Meer regels tonen",
   logTraceHide: "Regels verbergen",
 
-  halloweenTheme: "Halloween-thema",
-  halloweenPumpkin: "Halloweenpompoen",
-  halloweenBlackout: "Licht uit. Beweeg de lantaarn om rond te kijken. Esc doet het licht weer aan.",
-  halloweenFound: "{n} van {total} gevonden",
-  halloweenAllFound: "Je hebt ze allemaal gevonden. Fijne Halloween!",
-  halloweenLightsOn: "Licht aan",
   newYearFireworks: "Vuurwerk boven het paneel. Klik om er nog een af te steken. Esc beëindigt de show.",
   newYearGreeting: "Gelukkig nieuwjaar {year}!",
   newYearEnd: "Show beëindigen",
