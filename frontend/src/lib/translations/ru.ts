@@ -2436,12 +2436,6 @@ export const ru: Record<TranslationKey, string> = {
   logTraceShow: "Показать больше строк",
   logTraceHide: "Скрыть строки",
 
-  halloweenTheme: "Тема Хэллоуина",
-  halloweenPumpkin: "Тыква-фонарь",
-  halloweenBlackout: "Свет погас. Двигай фонарь, чтобы осмотреться. Esc снова включает свет.",
-  halloweenFound: "Найдено {n} из {total}",
-  halloweenAllFound: "Ты нашёл всех. Счастливого Хэллоуина!",
-  halloweenLightsOn: "Включить свет",
   newYearFireworks: "Фейерверк над панелью. Нажмите, чтобы запустить ещё один. Esc завершает шоу.",
   newYearGreeting: "С Новым {year} годом!",
   newYearEnd: "Завершить шоу",
