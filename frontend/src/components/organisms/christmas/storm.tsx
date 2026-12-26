@@ -71,7 +71,7 @@ export function Storm({ onDone }: { readonly onDone: () => void }) {
   };
 
   return (
-    <div className="xm-storm" role="dialog" aria-modal="true" aria-label={t('christmasStorm')}>
+    <div className="xm-storm" role="dialog" aria-modal="true" aria-label="Christmas storm">
       <div className="xm-aurora" aria-hidden="true">
         <i />
         <i />
@@ -94,7 +94,7 @@ export function Storm({ onDone }: { readonly onDone: () => void }) {
             style={{ left: x, width: size, ['--land' as string]: `${land}px`, animationDelay: delay }}
             onClick={() => open(i)}
             disabled={isOpen}
-            aria-label={t('christmasGift')}
+            aria-label="Gift"
           >
             {isOpen ? (
               <>
@@ -112,10 +112,10 @@ export function Storm({ onDone }: { readonly onDone: () => void }) {
       })}
 
       <div className="xm-storm__hud font-minecraft">
-        <p className="text-sm">{opened.length === COUNT ? t('christmasAllOpened') : t('christmasStorm')}</p>
-        <p className="mp-tag text-xs">{t('christmasOpened').replace('{n}', String(opened.length)).replace('{total}', String(COUNT))}</p>
+        <p className="text-sm">{opened.length === COUNT ? 'All gifts opened!' : 'Christmas storm'}</p>
+        <p className="mp-tag text-xs">{`Opened: ${opened.length}/${COUNT}`}</p>
         <button ref={button} type="button" onClick={onDone} className="mc-btn px-3 py-1.5 text-xs">
-          {t('christmasClearSky')}
+          Clear sky
         </button>
       </div>
     </div>
