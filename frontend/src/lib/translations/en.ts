@@ -528,7 +528,7 @@ export const en = {
   autoSaveActive: 'Active',
   serverRunningWarning: 'Server is Running',
   serverRunningWarningDesc:
-    'Changes you save now apply the next time the server is started or restarted from the panel.',
+    'Stop the server to apply changes immediately.',
   rconLockedWhileRunning:
     'RCON settings are locked while the server runs: the console and scheduled tasks use them to reach the live server.',
   lockedWhileRunning:
@@ -2255,7 +2255,7 @@ export const en = {
   tasksIntervalInvalid: 'Interval must be at least 1 minute',
   tasksCommandRequired: 'Command is required',
   tabSearch: 'Search',
-  tabSearchPlaceholder: 'Search pages, servers, actions...',
+  tabSearchPlaceholder: 'Search tabs and sections...',
   tabSearchEmpty: 'No matches found.',
   palettePages: 'Pages',
   paletteServers: 'Servers',
