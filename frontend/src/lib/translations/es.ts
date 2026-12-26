@@ -2461,12 +2461,6 @@ export const es: Record<TranslationKey, string> = {
   logTraceShow: "Ver más líneas",
   logTraceHide: "Ocultar líneas",
 
-  halloweenTheme: "Tema de Halloween",
-  halloweenPumpkin: "Calabaza de Halloween",
-  halloweenBlackout: "Se fue la luz. Mueve la linterna para mirar alrededor. Esc vuelve a prender la luz.",
-  halloweenFound: "Encontraste {n} de {total}",
-  halloweenAllFound: "Los encontraste a todos. ¡Feliz Halloween!",
-  halloweenLightsOn: "Prender la luz",
   newYearFireworks: "Fuegos artificiales sobre el panel. Haz clic para lanzar otro. Esc termina el show.",
   newYearGreeting: "¡Feliz Año Nuevo {year}!",
   newYearEnd: "Terminar el show",
