@@ -136,6 +136,7 @@ export class JavaServerStrategy implements IServerStrategy {
 
   private addJvmOptions(env: Record<string, string>, config: ServerConfig): void {
     if (config.useAikarFlags) env['USE_AIKAR_FLAGS'] = 'true';
+    if (config.useMeowiceFlags) env['USE_MEOWICE_FLAGS'] = 'true';
     if (config.enableJmx) {
       env['ENABLE_JMX'] = 'true';
       if (config.jmxHost) env['JMX_HOST'] = config.jmxHost;
@@ -357,6 +358,11 @@ export class JavaServerStrategy implements IServerStrategy {
     if (config.spigetResources) env['SPIGET_RESOURCES'] = config.spigetResources;
     if (config.skipDownloadDefaults) env['SKIP_DOWNLOAD_DEFAULTS'] = 'true';
 
+    // modrinthProjects already includes both mods and plugins
+    if (config.modrinthProjects) {
+      env['MODRINTH_PROJECTS'] = config.modrinthProjects;
+    }
+
     const specificConfigs: Record<string, () => void> = {
       PAPER: () => {
         if (config.paperBuild) env['PAPER_BUILD'] = config.paperBuild;
@@ -432,6 +438,7 @@ export class JavaServerStrategy implements IServerStrategy {
       initMemory: '6G',
       maxMemory: '10G',
       useAikarFlags: false,
+      useMeowiceFlags: false,
       enableAutoPause: false,
       enableAutoStop: false,
     };
