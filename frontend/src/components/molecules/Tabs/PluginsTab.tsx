@@ -10,7 +10,7 @@ import { useLanguage } from "@/lib/hooks/useLanguage";
 import Image from "next/image";
 import { ModsBrowserDialog } from "@/components/molecules/mods/ModsBrowserDialog";
 import { ModsListEditor } from "@/components/molecules/mods/ModsListEditor";
-import { ModProjectType, ModSearchItem, fetchLatestModVersions } from "@/services/mods/mods-browser.service";
+import { ModLoader, ModProjectType, ModSearchItem, fetchLatestModVersions } from "@/services/mods/mods-browser.service";
 import { findModEntryIndex, parseModEntries, serializeModEntries } from "@/lib/utils/mod-entries";
 import { mcToast } from "@/lib/utils/minecraft-toast";
 
@@ -64,16 +64,16 @@ export const PluginsTab: FC<PluginsTabProps> = ({ config, updateConfig, onOpenFi
 
   const isPluginServer = config.serverType === "SPIGOT" || config.serverType === "PAPER" || config.serverType === "BUKKIT" || config.serverType === "PUFFERFISH" || config.serverType === "PURPUR" || config.serverType === "LEAF" || config.serverType === "FOLIA";
 
-  const loaderMap: Record<string, 'bukkit' | 'spigot' | 'folia' | 'paper'> = {
-    BUKKIT: 'bukkit',
-    SPIGOT: 'spigot',
-    FOLIA: 'folia',
+  const loaderMap: Record<string, ModLoader> = {
+    BUKKIT: 'paper',
+    SPIGOT: 'paper',
+    FOLIA: 'paper',
     PAPER: 'paper',
     PUFFERFISH: 'paper',
     PURPUR: 'paper',
     LEAF: 'paper',
   };
-  const resolvedPluginLoader = loaderMap[config.serverType] || 'paper';
+  const resolvedPluginLoader: ModLoader = loaderMap[config.serverType] || 'paper';
 
   if (!isPluginServer) {
     return (
