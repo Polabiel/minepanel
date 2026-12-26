@@ -9,7 +9,7 @@ export function Toggle() {
   const enabled = useSeasonStore((s) => s.enabled);
   const toggle = useSeasonStore((s) => s.toggle);
   return (
-    <button type="button" className="xm-toggle" onClick={toggle} aria-pressed={enabled} aria-label={t('christmasTheme')} title={t('christmasTheme')}>
+    <button type="button" className="xm-toggle" onClick={toggle} aria-pressed={enabled} aria-label="Christmas theme" title="Christmas theme">
       <Voxel name="giftRed" className="h-auto w-6" />
     </button>
   );
