@@ -2510,12 +2510,6 @@ export const tr: Record<TranslationKey, string> = {
   logTraceShow: "Daha fazla satır göster",
   logTraceHide: "Satırları gizle",
 
-  halloweenTheme: "Cadılar Bayramı teması",
-  halloweenPumpkin: "Bal kabağı feneri",
-  halloweenBlackout: "Işıklar söndü. Etrafa bakmak için feneri gezdir. Esc ışıkları geri açar.",
-  halloweenFound: "{total} taneden {n} bulundu",
-  halloweenAllFound: "Hepsini buldun. Mutlu Cadılar Bayramı!",
-  halloweenLightsOn: "Işıkları aç",
   newYearFireworks: "Panelin üzerinde havai fişekler. Bir tane daha atmak için tıkla. Esc gösteriyi bitirir.",
   newYearGreeting: "Mutlu yıllar, {year}!",
   newYearEnd: "Gösteriyi bitir",
