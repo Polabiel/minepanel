@@ -2491,7 +2491,6 @@ export const es: Record<TranslationKey, string> = {
   easterAllFound: "Los encontraste todos. ¡Felices Pascuas!",
   partyTheme: "Tema de fiesta",
   partyCake: "Torta de cumpleaños",
-  partyMinecraft: "¡Feliz cumpleaños, Minecraft! {years} años de bloques.",
   partyLogo: "Minepanel",
   partyYears: "{years} años",
   partyMinepanel: "Minepanel cumple {years}. ¡Gracias por construir con nosotros!",
